@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule created="1716976074029" id="0a0014238fc318f1818fc3bfbd2d00c1" language="beanshell" modified="1716989559995" name="workgroup creation through rule" significantModified="1716989559995" type="CertificationExclusion">
+  <Description>This rule is an example Certification Exclusion rule that removes all of the certifiable items from a certification if the identity being certified is marked as inactive.</Description>
+  <Signature returnType="String"/>
+  <Source>
+  import sailpoint.object.Identity;
+  
+  Identity id=context.getObjectByName(Identity.class,"Annie.Chavez");
+  
+  System.out.println("11111111111111"+id);
+  
+  Identity wg1=context.getObjectByName(Identity.class,"new workgroup");
+  
+  System.out.println("2222222222222"+wg1);
+ 
+  
+  id.add(wg1);
+    context.saveObject(id);
+    context.saveObject(wg1);
+ 
+    context.commitTransaction();
+  
+  System.out.println("success");
+  </Source>
+</Rule>

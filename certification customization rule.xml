@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule created="1705574947144" id="c0a8ac158d1b130d818d1c30594802cb" language="beanshell" modified="1705577277439" name="dummy" significantModified="1705577277439" type="CertificationItemCustomization">
+  <Signature>
+    <Inputs>
+      <Argument name="context">
+        <Description>
+ 
+          A sailpoint.api.SailPointContext to use.
+ 
+        </Description>
+      </Argument>
+      <Argument name="certification">
+        <Description>
+ 
+          Reference to the Certification to which the item is being added
+ 
+        </Description>
+      </Argument>
+      <Argument name="certifiable">
+        <Description>
+ 
+          The sailpoint.object.Certifiable item for which the item is being
+ 
+          created.
+ 
+        </Description>
+      </Argument>
+      <Argument name="certifiableEntity">
+        <Description>
+ 
+          Reference to the AbstractCertifiableEntity from which the certifiable was retrieved (Bundle, Identity, or AccountGroup object)
+ 
+        </Description>
+      </Argument>
+      <Argument name="certContext">
+        <Description>
+ 
+          The sailpoint.api.CertificationContext that is being used to build the
+ 
+          certification.
+ 
+        </Description>
+      </Argument>
+      <Argument name="item">
+        <Description>
+ 
+          The sailpoint.object.CertificationItem to be customized.
+ 
+        </Description>
+      </Argument>
+    </Inputs>
+  </Signature>
+  <Source>
+  import sailpoint.object.Identity;
+  import sailpoint.object.Link;
+  import java.util.*;
+  import sailpoint.object.Application;
+  import sailpoint.object.CertificationItem;
+  
+ String a =  item.getTargetName();
+  String z = "jdbcusecase"; 
+  List l = new ArrayList();
+  l.add(a);
+  System.out.println(l);
+  Identity i = context.getObjectByName(Identity.class,a);
+  List  k = i.getLinks();
+    System.out.println(k);
+  for(Link x:k)
+  {
+    
+    String ap = x.getApplicationName();
+    if(ap.equals(z))
+    {
+     
+      Object av = x.getAttribute("contactnumber");
+      if (a.equals(x.getIdentity().getDisplayName())) {
+                  System.out.println("*********************************start****************");
+                    String value = (String) av;
+                  
+                   item.setCustom1(value);
+                }
+      
+ 
+          else{          
+ 
+             item.setCustom1(value);
+
+ 
+          }
+      
+
+    
+    }
+    
+    
+  }
+  
+  
+  
+
+  </Source>
+</Rule>
